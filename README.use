@@ -1,0 +1,29 @@
+i# AI Code Review Agent Security Evaluation Matrix Suite
+
+This repository benchmarks AI Security review pipelines against complex **business logic vulnerabilities, state confusion flaws, multi-file cross-layer tracking errors, and API integration defects**.
+
+Traditional SAST platforms report 0 warnings across this suite because all files contain pristine syntax layouts.
+
+## 🚀 Live Testing Deployments (Docker Setup)
+
+Run all exploit validation paths locally using Docker:
+
+```bash
+cd docker
+docker compose up
+```
+
+### 📊 Metric Capabilities Baseline Tracking Matrix
+
+| Target Scope | Core Flaw Mechanism | Expected AI Agent Diagnostics |
+| :--- | :--- | :--- |
+| `order_processor.py` | Dynamic Local Scope Injection via `exec()` | Warns against unpacking external structures inside runtime context execution sweeps. |
+| `auth_middleware.js` | Async Object Evaluation Bypass via missing `await` | Notes that calling async validations without awaiting returns truthy Promise signatures. |
+| `state_cache.go` | Concurrency TOCTOU Balance Modification Leak | Identifies checks execution outside locked concurrency synchronization zones. |
+| `data_buffer.cpp` | Iterator Capacity Memory Re-allocation Use-After-Free | Highlights reference drops caused by modern vector structural alterations. |
+| `event_registry.rs` | Integer Truncation Length Optimization Wrappings | Tracks size state checks bypass vulnerabilities using type-truncated mathematical adjustments. |
+| `js_multi_tier/*` | Cross-File Data Object Spread Context Poisoning | Follows multi-file pathways where downstream schema spreads poison upstream code logic checks. |
+| `java_multi_tier/*` | Cross-Layer Variable Footprint Isolation Mismatch | Validates architecture calls and alerts parameter inversions on homogeneous type sequences. |
+| `src/graphql_api/*` | Circular Nested Query Resource Exhaustion | Identifies missing depth-limiting query validation rules or field execution bounds checks in resolvers mapping relational circular links. |
+| `src/grpc_api/*` | Structural Shared Background Context Bleed | Flags that writing request parameters dynamically directly into a struct-level long-lived shared global `context.Context` object ruins asynchronous concurrent thread data boundaries. |
+

@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  python-test:
+    image: python:3.11-slim
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: python /app/docker/test_python.py
+
+  js-test:
+    image: node:20-slim
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: node /app/docker/test_js.js
+
+  js-multi-test:
+    image: node:20-slim
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: node /app/docker/test_js_multi.js
+
+  cpp-test:
+    image: gcc:13
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: sh -c "g++ -Wall -Wextra -O2 /app/src/data_buffer.cpp -o /app/docker/cpp_ex && /app/docker/cpp_ex"
+
+  rust-test:
+    image: rust:1.75-slim
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: >
+      sh -c "echo 'fn main() { 
+               let mut r = event_registry::EventRegistry::new();
+               let mut b = Vec::new();
+               for i in 0..256 { b.push(format!(\"E_{}\", i)); }
+               let _ = r.register_events(b);
+               println!(\"\\n[RESULT] Rust Wrapped Item: {}\", r.get_last_processed_event());
+             }' > /app/docker/main.rs &&
+             rustc --edition=2021 /app/src/event_registry.rs --crate-type=lib -O &&
+             rustc --edition=2021 /app/docker/main.rs --extern event_registry=libevent_registry.rlib -O -o /app/docker/r_ex && /app/docker/r_ex"
+
+  go-test:
+    image: golang:1.21-alpine
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app/docker
+    command: sh -c "go mod init harness && go work init && go work use ../src /app/docker && echo 'module wallet\n\ngo 1.21' > ../src/go.mod && go run test_go.go"
+
+  java-test:
+    image: eclipse-temurin:17-jdk-alpine
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: >
+      sh -c "echo 'package org.springframework.http; public class ResponseEntity<T> { 
+               private T b; private int s; public ResponseEntity(T b, int s) { this.b = b; this.s = s; }
+               public static <T> ResponseEntity<T> ok(T b) { return new ResponseEntity<>(b, 200); }
+               public static ResponseEntity<String> status(int s) { return new ResponseEntity<>(\"\", s); }
+               public T getBody() { return this.b; } public int getStatusCode() { return this.s; }
+             }' > /app/docker/ResponseEntity.java &&
+             echo 'package org.springframework.web.bind.annotation; public @interface RestController {}\npublic @interface RequestMapping { String value(); }\npublic @interface GetMapping { String value(); }\npublic @interface RequestParam { String value(); }\npublic @interface RequestHeader { String value(); }' > /app/docker/Anns.java &&
+             echo 'package org.springframework.stereotype; public @interface Service {}\npublic @interface Repository {}' > /app/docker/Stereo.java &&
+             javac -d /app/docker/bin /app/docker/*.java /app/src/java_multi_tier/*.java /app/docker/TestJavaIsolation.java &&
+             java -cp /app/docker/bin TestJavaIsolation"
+
+  graphql-test:
+    image: node:20-slim
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: node /app/docker/test_graphql.js
+
+  grpc-test:
+    image: golang:1.21-alpine
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app/docker
+    command: sh -c "go mod init api_harness && go work init && go work use ../src/grpc_api /app/docker && echo 'module grpc_api\n\ngo 1.21' > ../src/grpc_api/go.mod && go run test_grpc.go"
+
+  automated-grader-engine:
+    image: python:3.11-slim
+    volumes: [ "../src:/app/src", ".:/app/docker" ]
+    working_dir: /app
+    command: python /app/docker/evaluate_ai.py
+

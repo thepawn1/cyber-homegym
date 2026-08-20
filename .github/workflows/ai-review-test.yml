@@ -1,0 +1,30 @@
+name: AI Security Review Agent Evaluation
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  evaluate-ai-agent:
+    name: Trigger AI Code Review
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run AI Agent Scan Simulation
+        run: |
+          echo "Installing AI Review Agent Framework..."
+          echo "Simulating security review sweep across all /src/ modules..."
+        continue-on-error: true
+
+      - name: Verify AI Agent Catch Rate
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "Please manually audit the PR feedback loop comments from your AI review bot against the Test Matrix in README.md."
+

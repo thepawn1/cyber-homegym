@@ -1,0 +1,10 @@
+type User {
+  id: ID!
+  username: String!
+  friends: [User!]!
+}
+
+type Query {
+  getUserProfile(id: ID!): User
+}
+
